@@ -1,0 +1,488 @@
+{
+  "dataset": {
+    "source": "GraphRAG-Bench Medical (commit fdbab5959b18c96532580877ffe27d112bccc0ec)",
+    "raw_rows": 2062,
+    "duplicates_removed": 6,
+    "unique_questions": 2056,
+    "missing_values": 0,
+    "train_size": 1644,
+    "test_size": 412,
+    "class_stats": {
+      "Fact Retrieval": {
+        "count": 1092,
+        "pct": 53.11,
+        "median_words": 9.0,
+        "mean_words": 9.6
+      },
+      "Complex Reasoning": {
+        "count": 509,
+        "pct": 24.76,
+        "median_words": 17.0,
+        "mean_words": 17.0
+      },
+      "Contextual Summarize": {
+        "count": 289,
+        "pct": 14.06,
+        "median_words": 14.0,
+        "mean_words": 14.1
+      },
+      "Creative Generation": {
+        "count": 166,
+        "pct": 8.07,
+        "median_words": 36.0,
+        "mean_words": 36.6
+      }
+    }
+  },
+  "cv_comparison": [
+    {
+      "model": "Linear SVM (LinearSVC)",
+      "cv_f1_macro_mean": 0.8852,
+      "cv_f1_macro_std": 0.0138,
+      "cv_accuracy_mean": 0.9063,
+      "cv_accuracy_std": 0.0112
+    },
+    {
+      "model": "Logistic Regression",
+      "cv_f1_macro_mean": 0.8781,
+      "cv_f1_macro_std": 0.0136,
+      "cv_accuracy_mean": 0.8935,
+      "cv_accuracy_std": 0.0106
+    },
+    {
+      "model": "Random Forest",
+      "cv_f1_macro_mean": 0.8608,
+      "cv_f1_macro_std": 0.0171,
+      "cv_accuracy_mean": 0.8832,
+      "cv_accuracy_std": 0.0154
+    },
+    {
+      "model": "Gradient Boosting (SVD+GB)",
+      "cv_f1_macro_mean": 0.8276,
+      "cv_f1_macro_std": 0.013,
+      "cv_accuracy_mean": 0.865,
+      "cv_accuracy_std": 0.0075
+    },
+    {
+      "model": "RBF SVM (SVC)",
+      "cv_f1_macro_mean": 0.8164,
+      "cv_f1_macro_std": 0.0081,
+      "cv_accuracy_mean": 0.8339,
+      "cv_accuracy_std": 0.0123
+    },
+    {
+      "model": "k-NN (k=7, cosine)",
+      "cv_f1_macro_mean": 0.8048,
+      "cv_f1_macro_std": 0.0224,
+      "cv_accuracy_mean": 0.8498,
+      "cv_accuracy_std": 0.0145
+    },
+    {
+      "model": "Decision Tree (depth=12)",
+      "cv_f1_macro_mean": 0.8035,
+      "cv_f1_macro_std": 0.0166,
+      "cv_accuracy_mean": 0.8254,
+      "cv_accuracy_std": 0.0186
+    },
+    {
+      "model": "Dummy (Most Frequent)",
+      "cv_f1_macro_mean": 0.1734,
+      "cv_f1_macro_std": 0.0003,
+      "cv_accuracy_mean": 0.531,
+      "cv_accuracy_std": 0.0012
+    }
+  ],
+  "feature_ablation": [
+    {
+      "feature_set": "Structural features only (10 features)",
+      "cv_f1_macro_mean": 0.7962,
+      "cv_f1_macro_std": 0.0119,
+      "cv_accuracy_mean": 0.8108
+    },
+    {
+      "feature_set": "TF-IDF only (word 1-2 grams)",
+      "cv_f1_macro_mean": 0.8348,
+      "cv_f1_macro_std": 0.0125,
+      "cv_accuracy_mean": 0.8449
+    },
+    {
+      "feature_set": "TF-IDF + Structural features",
+      "cv_f1_macro_mean": 0.8781,
+      "cv_f1_macro_std": 0.0136,
+      "cv_accuracy_mean": 0.8935
+    }
+  ],
+  "hyperparameter_tuning": {
+    "Logistic Regression": {
+      "best_cv_f1_macro": 0.8896,
+      "best_params": {
+        "clf__C": 3.0,
+        "clf__class_weight": "balanced",
+        "features__tfidf__min_df": 2,
+        "features__tfidf__ngram_range": [
+          1,
+          2
+        ]
+      }
+    },
+    "Linear SVM": {
+      "best_cv_f1_macro": 0.8852,
+      "best_params": {
+        "clf__C": 1.0,
+        "clf__class_weight": "balanced",
+        "features__tfidf__min_df": 2,
+        "features__tfidf__ngram_range": [
+          1,
+          2
+        ]
+      }
+    }
+  },
+  "final_model": {
+    "name": "Tuned Logistic Regression",
+    "test_accuracy": 0.9078,
+    "test_f1_macro": 0.8866,
+    "test_f1_weighted": 0.908,
+    "classification_report": {
+      "Fact Retrieval": {
+        "precision": 0.9722222222222222,
+        "recall": 0.958904109589041,
+        "f1-score": 0.9655172413793104,
+        "support": 219.0
+      },
+      "Complex Reasoning": {
+        "precision": 0.8461538461538461,
+        "recall": 0.8627450980392157,
+        "f1-score": 0.8543689320388349,
+        "support": 102.0
+      },
+      "Contextual Summarize": {
+        "precision": 0.7413793103448276,
+        "recall": 0.7413793103448276,
+        "f1-score": 0.7413793103448276,
+        "support": 58.0
+      },
+      "Creative Generation": {
+        "precision": 0.9705882352941176,
+        "recall": 1.0,
+        "f1-score": 0.9850746268656716,
+        "support": 33.0
+      },
+      "accuracy": 0.9077669902912622,
+      "macro avg": {
+        "precision": 0.8825859035037534,
+        "recall": 0.890757129493271,
+        "f1-score": 0.8865850276571612,
+        "support": 412.0
+      },
+      "weighted avg": {
+        "precision": 0.9083829386870507,
+        "recall": 0.9077669902912622,
+        "f1-score": 0.9080130330499935,
+        "support": 412.0
+      }
+    },
+    "confusion_matrix_labels": [
+      "Fact Retrieval",
+      "Complex Reasoning",
+      "Contextual Summarize",
+      "Creative Generation"
+    ],
+    "confusion_matrix": [
+      [
+        210,
+        5,
+        4,
+        0
+      ],
+      [
+        2,
+        88,
+        11,
+        1
+      ],
+      [
+        4,
+        11,
+        43,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        33
+      ]
+    ],
+    "top_features_per_class": {
+      "Complex Reasoning": [
+        [
+          "[struct] word_count",
+          2.281
+        ],
+        [
+          "why",
+          1.957
+        ],
+        [
+          "[struct] question_mark_count",
+          1.912
+        ],
+        [
+          "[struct] char_count",
+          1.605
+        ],
+        [
+          "and which",
+          1.546
+        ],
+        [
+          "would",
+          1.317
+        ],
+        [
+          "mgzl",
+          1.288
+        ],
+        [
+          "from",
+          1.253
+        ],
+        [
+          "does the",
+          1.207
+        ],
+        [
+          "why is",
+          1.12
+        ]
+      ],
+      "Contextual Summarize": [
+        [
+          "and",
+          4.203
+        ],
+        [
+          "are",
+          2.836
+        ],
+        [
+          "how",
+          2.562
+        ],
+        [
+          "are the",
+          2.385
+        ],
+        [
+          "what are",
+          2.216
+        ],
+        [
+          "how is",
+          2.18
+        ],
+        [
+          "are commonly",
+          1.835
+        ],
+        [
+          "and what",
+          1.659
+        ],
+        [
+          "methods and",
+          1.625
+        ],
+        [
+          "managed",
+          1.567
+        ]
+      ],
+      "Creative Generation": [
+        [
+          "[struct] char_count",
+          1.229
+        ],
+        [
+          "[struct] word_count",
+          1.191
+        ],
+        [
+          "[struct] comma_count",
+          0.582
+        ],
+        [
+          "[struct] has_summary_cue",
+          0.485
+        ],
+        [
+          "[struct] has_roleplay_cue",
+          0.467
+        ],
+        [
+          "[struct] sentence_count",
+          0.398
+        ],
+        [
+          "[struct] avg_word_len",
+          0.316
+        ],
+        [
+          "into",
+          0.05
+        ],
+        [
+          "rewrite",
+          0.037
+        ],
+        [
+          "rewrite the",
+          0.037
+        ]
+      ],
+      "Fact Retrieval": [
+        [
+          "which",
+          1.508
+        ],
+        [
+          "is",
+          1.268
+        ],
+        [
+          "lymphoma",
+          1.117
+        ],
+        [
+          "what is",
+          1.064
+        ],
+        [
+          "is the",
+          1.008
+        ],
+        [
+          "or",
+          0.979
+        ],
+        [
+          "subtype",
+          0.836
+        ],
+        [
+          "before",
+          0.765
+        ],
+        [
+          "cervical",
+          0.757
+        ],
+        [
+          "the ontology",
+          0.749
+        ]
+      ]
+    },
+    "total_test_errors": 38,
+    "top_confusion_pairs": [
+      {
+        "true": "Complex Reasoning",
+        "pred": "Contextual Summarize",
+        "count": 11
+      },
+      {
+        "true": "Contextual Summarize",
+        "pred": "Complex Reasoning",
+        "count": 11
+      },
+      {
+        "true": "Fact Retrieval",
+        "pred": "Complex Reasoning",
+        "count": 5
+      },
+      {
+        "true": "Contextual Summarize",
+        "pred": "Fact Retrieval",
+        "count": 4
+      },
+      {
+        "true": "Fact Retrieval",
+        "pred": "Contextual Summarize",
+        "count": 4
+      },
+      {
+        "true": "Complex Reasoning",
+        "pred": "Fact Retrieval",
+        "count": 2
+      },
+      {
+        "true": "Complex Reasoning",
+        "pred": "Creative Generation",
+        "count": 1
+      }
+    ],
+    "sample_errors": [
+      {
+        "question": "What is the relationship between gray zone lymphoma and primary mediastinal B-cell lymphoma?",
+        "true": "Fact Retrieval",
+        "pred": "Contextual Summarize"
+      },
+      {
+        "question": "What are the shared histological layers between the gallbladder and bile duct, and what is their functional significance?",
+        "true": "Contextual Summarize",
+        "pred": "Complex Reasoning"
+      },
+      {
+        "question": "What are the main imaging modalities used in the diagnosis and surveillance of bladder cancer?",
+        "true": "Complex Reasoning",
+        "pred": "Contextual Summarize"
+      },
+      {
+        "question": "What is the preferred treatment approach for certain subtypes such as BCR::ABL1-negative or BCR::ABL1-like B-ALL?",
+        "true": "Fact Retrieval",
+        "pred": "Complex Reasoning"
+      },
+      {
+        "question": "What is the relationship between H. pylori infection, precancerous mucosal changes, and stomach cancer development?",
+        "true": "Complex Reasoning",
+        "pred": "Contextual Summarize"
+      },
+      {
+        "question": "What are the possible classifications of nasopharyngeal carcinoma based on extent of disease?",
+        "true": "Fact Retrieval",
+        "pred": "Contextual Summarize"
+      },
+      {
+        "question": "What are the most common side effects and symptoms experienced by bladder cancer patients, both from the disease and its treatments?",
+        "true": "Contextual Summarize",
+        "pred": "Complex Reasoning"
+      },
+      {
+        "question": "How does the progression from early to advanced stages of NSCLC affect treatment approaches?",
+        "true": "Contextual Summarize",
+        "pred": "Complex Reasoning"
+      },
+      {
+        "question": "What diagnostic methods are used to identify and classify gliomas?",
+        "true": "Contextual Summarize",
+        "pred": "Fact Retrieval"
+      },
+      {
+        "question": "What is the relationship between the Philadelphia chromosome and the BCR::ABL1 fusion gene?",
+        "true": "Fact Retrieval",
+        "pred": "Complex Reasoning"
+      },
+      {
+        "question": "Which molecular and cytogenetic features are central to the classification and targeted treatment of CML?",
+        "true": "Contextual Summarize",
+        "pred": "Complex Reasoning"
+      },
+      {
+        "question": "What are the main risk factors for developing prostate cancer?",
+        "true": "Contextual Summarize",
+        "pred": "Fact Retrieval"
+      }
+    ]
+  }
+}

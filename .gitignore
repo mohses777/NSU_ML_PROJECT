@@ -1,0 +1,8 @@
+# Dataset is fetched from GraphRAG-Bench (unresolved third-party license for NCCN text)
+data/
+
+# Python / Jupyter artifacts
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.venv/
